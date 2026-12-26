@@ -23,14 +23,23 @@ GameManager="*uid://wb2d38aqxqc7"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/todo_manager/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
+"res://addons/": "gray",
 "res://autoload/": "purple",
-"res://characters/": "yellow",
+"res://characters/": "red",
 "res://levels/": "orange",
-"res://shared/audio/": "orange",
+"res://levels/test/": "teal",
+"res://shared/": "teal",
+"res://shared/audio/": "yellow",
+"res://shared/effects/": "yellow",
 "res://shared/fonts/": "gray",
+"res://shared/scripts/": "purple",
 "res://ui/": "green"
 }
 

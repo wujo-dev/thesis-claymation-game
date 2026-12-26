@@ -1,69 +1,78 @@
-# Game title
+# *Clayomierz*; vertical slice
 
-## Overview
+Praktyczna część pracy magisterskiej pt. *Haptyczna narracja. Granice i możliwości wykorzystania tradycyjnego rękodzieła w projektowaniu gier wideo. Praca projektowa* (Technologie cyfrowe w animacji kultury, II stopień, UMCS w Lublinie).
 
-Short description of the game and its genre.
+Projekt realizuje metodę *research-through-design* i jest rozwinięciem animacji poklatkowej z pracy licencjackiej *Gry ulepione. Proces tworzenia claymation w grach wideo. Praca projektowa*.
 
-## Project structure
+## O projekcie
 
-res://
-<br/>├── **assets/** → Art, audio, fonts, shaders
-<br/>├── **config/** → Settings and translations
-<br/>├── **docs/** → Notes and changelog
-<br/>└── **src/** → Game scenes and their respective `scripts`
+Krótka platformówka akcji 2.5D osadzona w ulepionej wersji Sandomierza. Wykorzystuje fizycznie wykonane i zdigitalizowane zasoby, żeby sprawdzić w warunkach rozgrywki:
 
-## How to run
+- spójność różnych prawdziwych materiałów, zdygitalizowanych w Godot Engine,
+- kompromis między *jitteringiem* animacji poklatkowej a responsywnością sterowania,
+- czytelność sylwetek i haptycznego UI na fakturowanym tle.
 
-Create a `project` in Godot.
+Pełne założenia i zakres MVP: [`docs/gdd.md`](docs/gdd.md).
 
-## Naming conventions
+## Jak uruchomić
 
-These naming conventions follow the Godot Engine style. Breaking these will make your code clash with the built-in naming conventions, leading to inconsistent code. As a summary table:
+- **Silnik:** Godot Engine `[wersja, np. 4.x -- renderer Forward+]`
 
-| Type | Convention | Example |
-| --- | --- | --- |
-| File and folder names | snake_case | `game_manager.gd`, `enemy_sprite.png`, `` |
-| class_name | PascalCase | `class_name Control` |
-| Node names | PascalCase | `Camera3D`, `Player` |
-| Functions | snake_case | `func load_level():` |
-| Variables | snake_case | `var particle_effect` |
-| Signals | snake_case | always in past tense `signal door_opened` |
-| Constants | CONSTANT_CASE | `const MAX_SPEED = 200` |
-| enum names | PascalCase | `enum Element` |
-| enum members | CONSTANT_CASE | `{EARTH, WATER, AIR, FIRE}` |
+1. Sklonuj repozytorium.
+2. W Godot Engine wybierz **Import** i wskaż **`src/project.godot`** (korzeniem projektu `res://` jest folder `src/`, nie główny katalog repo).
+3. Uruchom projekt (`F5`).
 
-## Code order
+### Sterowanie (MVP)
 
-```gdscript
-01. @tool, @icon, @static_unload
-02. class_name
-03. extends
-04. ## doc comment
+| Akcja | Klawisz |
+| :--- | :--- |
+| Ruch lewo / prawo | `[np. A / D lub strzałki]` |
+| Skok | `[np. Spacja]` |
+| Atak igłą | `[np. LPM / J / X]` |
+| Restart (po porażce) | `[np. R / Enter]` |
 
-05. signals
-06. enums
-07. constants
-08. static variables
-09. @export variables
-10. remaining regular variables
-11. @onready variables
+## Struktura repozytorium
 
-12. _static_init()
-13. remaining static methods
-14. overridden built-in virtual methods:
- 1. _init()
- 2. _enter_tree()
- 3. _ready()
- 4. _process()
- 5. _physics_process()
- 6. remaining virtual methods
-15. overridden custom methods
-16. remaining methods
-17. subclasses
+```text
+.
+├── docs/                  # One-Pager GDD, CHANGELOG i notatki techniczne
+└── src/                   # Właściwy projekt Godota (res://)
+    ├── addons/            # Zewnętrzne wtyczki (kolor folderu: Gray)
+    ├── autoload/          # Singletony, np. game_manager.gd (Default / Yellow)
+    ├── entities/          # Postacie i obiekty 3D: walgierz, red_boss, clay_blob (Red)
+    ├── levels/            # Sceny poziomów, np. 01_sandomierz_gate (Orange)
+    ├── script_templates/  # Szablony skryptów (Gray)
+    ├── shared/            # Zasoby współdzielone: audio, fonts, materials, scripts, ui (Teal)
+    ├── ui/                # HUD, menu, plansze napisowe (Green)
+    └── project.godot
 ```
 
-## Credits
+Assety danej postaci lub poziomu trzymane są razem z jej sceną i skryptem.
+Konwencje kodu i nazewnictwa plików trzymane są w standardzie GDScript (zgodnie z dokumentacją Godota).
 
-List any free/paid assets, tools, or contributors.
+## Status projektu
 
-*Summarised from Godot Docs*.
+- [x] Konspekt, bibliografia i *One Pager*
+- [x] Konfiguracja repozytorium i struktury projektu Godot
+- [ ] Greybox poziomu `01_snd` i podstawowy ruch/walka
+- [ ] Retopologia, *baking* tekstur i skan tkaniny
+- [ ] Integracja finalnych assetów, oświetlenia i haptycznego UI
+- [ ] Testy, poprawki i ewaluacja
+
+## Źródła zewnętrzne i licencje
+
+Wszystkie modele, tekstury i kod są autorskie, o ile nie zaznaczono inaczej poniżej.
+
+| Zasób | Autor / źródło | Licencja |
+| :--- | :--- | :--- |
+| SFX / ambienty | `[uzupełnić linki, np. Freesound]` | `[np. CC0 / CC BY 4.0]` |
+| Fonty (plansze napisowe / UI) | `[uzupełnić]` | `[np. OFL]` |
+
+## Licencja repozytorium
+
+`[Wszelkie prawa zastrzeżone do czasu obrony pracy magisterskiej]`
+
+## Kontakt i dokumentacja pracy
+
+- Autor: Jakub Daniel Wójcik (`W00jo`)
+- Rozprawa pisemna (konspekt, rozdziały, bibliografia): `[prowadzona osobno w Zettlr]`

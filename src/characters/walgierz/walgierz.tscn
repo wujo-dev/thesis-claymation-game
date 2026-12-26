@@ -1,3 +1,20 @@
 [gd_scene format=3 uid="uid://jnswpxvnh2vx"]
 
-[node name="Walgierz" type="Node2D" unique_id=1588575312]
+[ext_resource type="Script" uid="uid://d0amuwj1vgacg" path="res://characters/walgierz/walgierz.gd" id="1_q5wp0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b7k1g"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q5wp0"]
+
+[node name="Walgierz" type="CharacterBody3D" unique_id=760810431]
+script = ExtResource("1_q5wp0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=378666714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_b7k1g")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1483075592]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=1943288899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_q5wp0")
