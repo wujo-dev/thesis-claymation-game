@@ -1,13 +1,20 @@
 [gd_scene format=3 uid="uid://jnswpxvnh2vx"]
 
 [ext_resource type="Script" uid="uid://d0amuwj1vgacg" path="res://characters/walgierz/walgierz.gd" id="1_q5wp0"]
+[ext_resource type="PackedScene" uid="uid://mr5cs7j56tak" path="res://characters/walgierz/clay_blob.tscn" id="2_cww5p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b7k1g"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_q5wp0"]
 
 [node name="Walgierz" type="CharacterBody3D" unique_id=760810431]
+collision_layer = 2
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 script = ExtResource("1_q5wp0")
+clay_blob_scene = ExtResource("2_cww5p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=378666714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

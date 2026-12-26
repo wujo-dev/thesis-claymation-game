@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://despa2v3ay2iq"]
+
+[ext_resource type="PackedScene" uid="uid://jnswpxvnh2vx" path="res://characters/walgierz/walgierz.tscn" id="2_elylt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_elylt"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_3g7vu"]
+sky_material = SubResource("ProceduralSkyMaterial_elylt")
+
+[sub_resource type="Environment" id="Environment_h5gmx"]
+background_mode = 2
+sky = SubResource("Sky_3g7vu")
+glow_enabled = true
+
+[sub_resource type="GDScript" id="GDScript_11rtp"]
+resource_name = "test_ui"
+script/source = "extends CanvasLayer
+
+@onready var _stats_label: Label = $StatsLabel
+@onready var _game_over_screen: Control = $GameOverScreen
+@onready var _reset_button: Button = $GameOverScreen/PanelContainer/VBoxContainer/ResetButton
+
+func _ready() -> void:
+	_game_over_screen.visible = GameManager.is_game_over
+	
+	GameManager.health_changed.connect(_on_stats_changed)
+	GameManager.restart_points_changed.connect(_on_stats_changed)
+	GameManager.player_defeated.connect(_on_player_defeated)
+	GameManager.game_over_triggered.connect(_on_game_over)
+	_reset_button.pressed.connect(_on_reset_pressed)
+	
+	_refresh_text()
+
+func _on_stats_changed(_current: int, _max: int) -> void:
+	_refresh_text()
+
+func _on_player_defeated(remaining_points: int) -> void:
+	_stats_label.text = \"Oof! wciśnij [R], aby zresetować (zostało: %d)\" % remaining_points
+
+func _on_game_over() -> void:
+	_stats_label.text = \"HP: 0 / %d  |  Brak punktów restartu\" % GameManager.max_hp
+	_game_over_screen.visible = true
+	_reset_button.grab_focus()
+
+func _on_reset_pressed() -> void:
+	GameManager.reset_full_run()
+
+func _refresh_text() -> void:
+	if GameManager.is_game_over or GameManager.current_hp <= 0:
+		return
+		
+	_stats_label.text = \"HP: %d / %d  |  Restarty: %d / %d\\n[A/D] Ruch  [Spacja] Skok  [S + Spacja] Squish skok  [R] Restart  [K] Obrażenia\" % [
+		GameManager.current_hp,
+		GameManager.max_hp,
+		GameManager.current_restart_points,
+		GameManager.max_restart_points,
+	]
+"
+
+[node name="Gym" type="Node3D" unique_id=846028650]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1433682120]
+environment = SubResource("Environment_h5gmx")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=512966369]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=588985498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+collision_mask = 2
+size = Vector3(40, 1, 4)
+
+[node name="LowPlatform" type="CSGBox3D" parent="." unique_id=1450727286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.8, 0)
+use_collision = true
+collision_mask = 2
+size = Vector3(4, 0.5, 4)
+
+[node name="HighPlatform" type="CSGBox3D" parent="." unique_id=125252723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.8, 0)
+use_collision = true
+collision_mask = 2
+size = Vector3(4, 0.5, 4)
+
+[node name="Wall" type="CSGBox3D" parent="." unique_id=1241013397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 0)
+use_collision = true
+collision_mask = 2
+size = Vector3(1, 6, 4)
+
+[node name="Walgierz" parent="." unique_id=760810431 instance=ExtResource("2_elylt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Walgierz" unique_id=11664240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 11)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=804977350]
+script = SubResource("GDScript_11rtp")
+
+[node name="StatsLabel" type="Label" parent="UI" unique_id=1778512335]
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+metadata/_edit_use_anchors_ = true
+
+[node name="GameOverScreen" type="CenterContainer" parent="UI" unique_id=2000130849]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/GameOverScreen" unique_id=302918013]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverScreen/PanelContainer" unique_id=271312206]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="UI/GameOverScreen/PanelContainer/VBoxContainer" unique_id=1138720720]
+layout_mode = 2
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="ResetButton" type="Button" parent="UI/GameOverScreen/PanelContainer/VBoxContainer" unique_id=3868697]
+layout_mode = 2
+text = "Nowe podejście!"
+
+[editable path="Walgierz"]
