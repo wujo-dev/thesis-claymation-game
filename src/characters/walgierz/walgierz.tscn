@@ -5,7 +5,11 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b7k1g"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xyuso"]
+albedo_color = Color(0, 0.6, 0.7019608, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_q5wp0"]
+material = SubResource("StandardMaterial3D_xyuso")
 
 [node name="Walgierz" type="CharacterBody3D" unique_id=760810431]
 collision_layer = 2

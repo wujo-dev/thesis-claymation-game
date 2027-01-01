@@ -14,6 +14,8 @@ background_mode = 2
 sky = SubResource("Sky_3g7vu")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6waoi"]
+
 [sub_resource type="GDScript" id="GDScript_11rtp"]
 resource_name = "test_ui"
 script/source = "extends CanvasLayer
@@ -73,6 +75,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 use_collision = true
 collision_mask = 2
 size = Vector3(40, 1, 4)
+material = SubResource("StandardMaterial3D_6waoi")
 
 [node name="LowPlatform" type="CSGBox3D" parent="." unique_id=1450727286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.8, 0)
